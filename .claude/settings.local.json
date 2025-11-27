@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir /s /b \"c:\\Users\\kaoh\\OneDrive\\Projecten\\com.deltadore.tydom\")",
+      "Bash(findstr:*)",
+      "Bash(find:*)",
+      "Bash(homey app build:*)",
+      "Bash(homey app validate:*)",
+      "Bash(dir:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

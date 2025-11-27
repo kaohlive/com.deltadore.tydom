@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tydom Settings</title>
+    <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+</head>
+<body>
+    <fieldset class="homey-form-fieldset">
+        <legend class="homey-form-legend">Tydom Gateway Settings</legend>
+
+        <div class="homey-form-group">
+            <label class="homey-form-label" for="box_mac">Gateway MAC Address</label>
+            <input
+                type="text"
+                id="box_mac"
+                class="homey-form-input"
+                placeholder="e.g., 001A2505809A">
+            <p class="homey-form-description">The MAC address of your Tydom gateway</p>
+        </div>
+
+        <div class="homey-form-group">
+            <label class="homey-form-label" for="password">Gateway Password</label>
+            <input
+                type="password"
+                id="password"
+                class="homey-form-input"
+                placeholder="Enter gateway password">
+            <p class="homey-form-description">The password for your Tydom gateway</p>
+        </div>
+
+        <div class="homey-form-group">
+            <label class="homey-form-label" for="hostname">Gateway IP Address</label>
+            <input
+                type="text"
+                id="hostname"
+                class="homey-form-input"
+                placeholder="e.g., 192.168.1.100">
+            <p class="homey-form-description">The local IP address of your Tydom gateway</p>
+        </div>
+
+        <button id="save" class="homey-button-primary-full" type="button">
+            Save Settings
+        </button>
+    </fieldset>
+
+    <script>
+        function onHomeyReady(Homey) {
+            Homey.ready();
+
+            // Load current settings
+            Homey.get('box_mac', function(err, value) {
+                if (!err && value) {
+                    document.getElementById('box_mac').value = value;
+                }
+            });
+
+            Homey.get('password', function(err, value) {
+                if (!err && value) {
+                    document.getElementById('password').value = value;
+                }
+            });
+
+            Homey.get('hostname', function(err, value) {
+                if (!err && value) {
+                    document.getElementById('hostname').value = value;
+                }
+            });
+
+            // Save settings button handler
+            document.getElementById('save').addEventListener('click', function() {
+                const box_mac = document.getElementById('box_mac').value.trim();
+                const password = document.getElementById('password').value.trim();
+                const hostname = document.getElementById('hostname').value.trim();
+
+                // Validate inputs
+                if (!box_mac || !password || !hostname) {
+                    Homey.alert('Please fill in all fields');
+                    return;
+                }
+
+                // Save settings
+                Homey.set('box_mac', box_mac, function(err) {
+                    if (err) return Homey.alert(err);
+
+                    Homey.set('password', password, function(err) {
+                        if (err) return Homey.alert(err);
+
+                        Homey.set('hostname', hostname, function(err) {
+                            if (err) return Homey.alert(err);
+
+                            Homey.alert('Settings saved successfully! The app will reconnect to your Tydom gateway.', 'info');
+                        });
+                    });
+                });
+            });
+        }
+    </script>
+</body>
+</html>

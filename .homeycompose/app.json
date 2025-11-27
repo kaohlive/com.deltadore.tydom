@@ -1,0 +1,38 @@
+{
+  "id": "com.deltadore.tydom",
+  "version": "1.0.0",
+  "compatibility": ">=5.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Tydom"
+  },
+  "description": {
+    "en": "Make your house smarter by connecting Homey with the Tydom home bridge and integrate with its devices"
+  },
+  "category": [
+    "climate"
+  ],
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Vincent Boer",
+    "email": "vincent@vdboer.nl"
+  },
+  "capabilities": {
+    "measure_temperature": {
+      "chartType": "spline",
+      "decimals": 1,
+      "insights": true,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    }
+  }
+}
